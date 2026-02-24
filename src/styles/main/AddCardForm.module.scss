@@ -1,0 +1,51 @@
+@use '../shared/variables' as *;
+@use '../shared/mixins' as *;
+
+.trigger {
+  width: 100%;
+  padding: $spacing-8 $spacing-12;
+  border: none;
+  background: transparent;
+  color: $color-text-muted;
+  font-size: $font-size-base;
+  text-align: left;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: color $transition-fast-simple, background $transition-fast-simple;
+
+  &:hover {
+    color: $color-text-body;
+    background: $color-hover-bg-strong;
+  }
+}
+
+.wrapper {
+  margin-top: $spacing-8;
+}
+
+.form {
+  @include flex-col-gap($spacing-8);
+}
+
+.textarea {
+  padding: $input-padding-y-lg $input-padding-x;
+  border-radius: $radius-lg;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 72px;
+  @include input-base;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-8;
+}
+
+.submit {
+  @include btn-primary;
+}
+
+.cancel {
+  @include btn-icon(32px);
+}

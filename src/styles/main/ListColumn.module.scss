@@ -1,0 +1,90 @@
+@use '../shared/variables' as *;
+@use '../shared/mixins' as *;
+
+.column {
+  flex-shrink: 0;
+  width: $list-width;
+  background: $color-surface-alt;
+  border-radius: $radius-xl;
+  padding: $list-padding;
+  transition: background $transition-fast;
+
+  &.dragOver {
+    background: $color-drag-over-bg;
+    outline: 2px dashed $color-outline-drag;
+    outline-offset: 2px;
+  }
+
+  &.dragging {
+    opacity: 0.85;
+    box-shadow: 0 8px 24px $color-shadow-md;
+  }
+
+  @include respond-to('mobile') {
+    width: 260px;
+    padding: $spacing-8;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $spacing-4 $spacing-8;
+  margin-bottom: $spacing-8;
+}
+
+.grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4;
+  margin: -#{$spacing-4} $spacing-4 -#{$spacing-4} -#{$spacing-4};
+  color: $color-text-muted;
+  cursor: grab;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:hover {
+    color: $color-text-body;
+    background: $color-hover-bg-stronger;
+  }
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+  margin: 0;
+  flex: 1;
+  @include clickable-title($radius-md);
+}
+
+.titleInput {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+  background: $color-input-bg;
+  border: 2px solid $color-border-input-strong;
+  border-radius: $radius-md;
+  padding: 2px $spacing-4;
+  flex: 1;
+  min-width: 0;
+
+  &:focus {
+    @include focus-ring;
+  }
+}
+
+.menu {
+  @include btn-icon(28px);
+}
+
+.cards {
+  @include flex-col-gap($card-gap);
+  min-height: 8px;
+}

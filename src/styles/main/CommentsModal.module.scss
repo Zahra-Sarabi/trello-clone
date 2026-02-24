@@ -1,0 +1,63 @@
+@use '../shared/variables' as *;
+@use '../shared/mixins' as *;
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: $spacing-12 $spacing-16;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.item {
+  margin-bottom: $spacing-16;
+  padding-bottom: $spacing-16;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.meta {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  margin-bottom: $spacing-4;
+}
+
+.text {
+  font-size: $font-size-base;
+  color: $color-text-body;
+  line-height: $line-height-body;
+}
+
+.empty {
+  font-size: $font-size-base;
+  color: $color-text-muted-dark;
+  font-style: italic;
+}
+
+.form {
+  padding: $spacing-12 $spacing-16;
+  border-top: 1px solid $color-border;
+  flex-shrink: 0;
+  @include flex-col-gap($spacing-8);
+}
+
+.textarea {
+  padding: $input-padding-y-lg $input-padding-x;
+  border-radius: $radius-lg;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 72px;
+  background: $color-surface-elevated;
+  @include input-base;
+}
+
+.submit {
+  align-self: flex-start;
+  @include btn-primary;
+}

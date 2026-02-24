@@ -1,0 +1,228 @@
+// =============================================================================
+// SCSS Mixins — کدهای تکراری و رسپانسیو
+// =============================================================================
+@use 'variables' as *;
+
+// -----------------------------------------------------------------------------
+// Responsive — Media Queries
+// -----------------------------------------------------------------------------
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == 'mobile' {
+    @media (max-width: #{$breakpoint-md - 1px}) {
+      @content;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Focus ring (inputs / buttons)
+// -----------------------------------------------------------------------------
+@mixin focus-ring {
+  outline: none;
+  border-color: $color-focus;
+}
+
+@mixin focus-ring-accent {
+  outline: none;
+  border-color: $color-accent;
+  box-shadow: 0 0 0 2px $color-focus-ring;
+}
+
+// -----------------------------------------------------------------------------
+// Button reset (no default styles)
+// -----------------------------------------------------------------------------
+@mixin button-reset {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+// -----------------------------------------------------------------------------
+// Clickable title (board/list/card title hover)
+// -----------------------------------------------------------------------------
+@mixin clickable-title($radius: $radius-md) {
+  cursor: pointer;
+  border-radius: $radius;
+  padding: 2px 4px;
+  transition: background $transition-fast-simple;
+
+  &:hover {
+    background: $color-hover-bg-stronger;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Input base (text inputs / textareas)
+// -----------------------------------------------------------------------------
+@mixin input-base {
+  width: 100%;
+  padding: $input-padding-y $input-padding-x;
+  border: 1px solid $color-border-input;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  color: $color-text-body;
+  font-size: $font-size-base;
+  transition: border-color $transition-fast-simple, box-shadow $transition-fast-simple;
+
+  &::placeholder {
+    color: $color-text-muted-dark;
+  }
+
+  &:focus {
+    @include focus-ring-accent;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Card / surface box
+// -----------------------------------------------------------------------------
+@mixin card-surface {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  transition: box-shadow $transition-fast, transform $transition-fast;
+}
+
+// -----------------------------------------------------------------------------
+// Modal backdrop
+// -----------------------------------------------------------------------------
+@mixin modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: $color-overlay;
+  z-index: $z-backdrop;
+}
+
+// -----------------------------------------------------------------------------
+// Modal dialog (centered, responsive width)
+// -----------------------------------------------------------------------------
+@mixin modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: $z-modal;
+  width: $modal-width-mobile;
+  max-width: $modal-max-width;
+  max-height: #{$modal-max-height-vh}vh;
+  background: $color-surface;
+  border-radius: $radius-xl;
+  box-shadow: 0 24px 48px $color-shadow-lg;
+  border: 1px solid $color-border-strong;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// -----------------------------------------------------------------------------
+// Modal header
+// -----------------------------------------------------------------------------
+@mixin modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-12 $spacing-16;
+  background: $color-modal-header-bg;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+// -----------------------------------------------------------------------------
+// Primary button (submit / accent)
+// -----------------------------------------------------------------------------
+@mixin btn-primary {
+  padding: $spacing-8 $spacing-16;
+  border: none;
+  background: $color-accent;
+  color: $color-white;
+  font-size: 0.85rem;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: background $transition-fast-simple;
+
+  &:hover {
+    background: $color-accent-hover;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Secondary / ghost button
+// -----------------------------------------------------------------------------
+@mixin btn-ghost {
+  padding: $spacing-8 $spacing-12;
+  border: none;
+  background: transparent;
+  color: $color-text-muted;
+  font-size: 0.85rem;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: color $transition-fast-simple, background $transition-fast-simple;
+
+  &:hover {
+    color: $color-text-body;
+    background: $color-hover-bg-strong;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Icon button (square, centered)
+// -----------------------------------------------------------------------------
+@mixin btn-icon($size: 28px) {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  color: $color-text-muted;
+  border-radius: $radius-md;
+  transition: color $transition-fast-simple, background $transition-fast-simple;
+
+  &:hover {
+    color: $color-text-secondary;
+    background: $color-hover-bg-stronger;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Horizontal scrollbar (lists container)
+// -----------------------------------------------------------------------------
+@mixin scrollbar-horizontal {
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: $color-scrollbar-track;
+    border-radius: $radius-sm;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $color-scrollbar-thumb;
+    border-radius: $radius-sm;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Flex column gap
+// -----------------------------------------------------------------------------
+@mixin flex-col-gap($gap: $spacing-8) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}

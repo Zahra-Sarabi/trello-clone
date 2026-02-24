@@ -1,0 +1,61 @@
+@use '../shared/variables' as *;
+@use '../shared/mixins' as *;
+
+.trigger {
+  flex-shrink: 0;
+  width: $list-width;
+  padding: 0.65rem $spacing-16;
+  border: 2px dashed $color-border-dashed;
+  background: $color-hover-bg;
+  color: $color-text-muted;
+  font-size: $font-size-base;
+  border-radius: $radius-xl;
+  cursor: pointer;
+  transition: color $transition-fast-simple, background $transition-fast-simple, border-color $transition-fast-simple;
+
+  &:hover {
+    color: $color-text-body;
+    background: $color-hover-bg-stronger;
+    border-color: $color-border-dashed-hover;
+  }
+
+  @include respond-to('mobile') {
+    width: 260px;
+  }
+}
+
+.wrapper {
+  flex-shrink: 0;
+  width: $list-width;
+  background: $color-surface-alt;
+  border-radius: $radius-xl;
+  padding: $list-padding;
+
+  @include respond-to('mobile') {
+    width: 260px;
+  }
+}
+
+.form {
+  @include flex-col-gap($spacing-8);
+}
+
+.input {
+  padding: $input-padding-y $input-padding-x;
+  border-radius: $radius-lg;
+  @include input-base;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-8;
+}
+
+.submit {
+  @include btn-primary;
+}
+
+.cancel {
+  @include btn-ghost;
+}
