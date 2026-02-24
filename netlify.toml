@@ -1,0 +1,12 @@
+# Netlify: برای دیپلوی معمولی Next.js از پلاگین Essential Next.js در داشبورد استفاده کنید.
+# برای دیپلوی با Docker در Netlify از گزینه Build with Docker و فایل Dockerfile استفاده کنید.
+
+[build]
+  command = "pnpm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--version"
+
+# برای پشتیبانی کامل از Next.js (SSR و API) در Netlify، پلاگین Essential Next.js را فعال کنید.

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output (we copy from builder)
+.next
+
+# Git
+.git
+.gitignore
+
+# IDE / OS
+.cursor
+.vscode
+.DS_Store
+
+# Misc
+*.md
+.env*
+!.env.example
