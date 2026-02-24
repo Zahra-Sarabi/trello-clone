@@ -1,0 +1,38 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.backdrop {
+  @include modal-backdrop;
+}
+
+.modal {
+  @include modal-dialog;
+}
+
+.header {
+  @include modal-header;
+  gap: $spacing-12;
+}
+
+.title {
+  margin: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+  flex: 1;
+  min-width: 0;
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  @include btn-icon(32px);
+  font-size: $font-size-xl;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,64 @@
+@use '../shared/variables' as *;
+@use '../shared/mixins' as *;
+
+.boardWrap {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $color-board-bg-start 0%, $color-board-bg-end 100%);
+  padding: $spacing-16;
+
+  @include respond-to('mobile') {
+    padding: $spacing-8;
+  }
+}
+
+.header {
+  margin-bottom: $spacing-16;
+}
+
+.boardTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-title;
+  @include clickable-title($radius-md);
+  padding: 2px 6px;
+  margin: -2px -6px;
+}
+
+.boardTitleInput {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-title;
+  background: $color-input-bg;
+  border: 2px solid $color-border-input-strong;
+  border-radius: $radius-md;
+  padding: 2px 6px;
+  width: 100%;
+  max-width: 400px;
+
+  &:focus {
+    @include focus-ring;
+  }
+}
+
+.lists {
+  display: flex;
+  align-items: flex-start;
+  gap: $list-gap;
+  overflow-x: auto;
+  padding-bottom: $spacing-8;
+  min-height: calc(100vh - 4rem);
+  @include scrollbar-horizontal;
+
+  @include respond-to('mobile') {
+    gap: $spacing-12;
+    min-height: calc(100vh - 3rem);
+  }
+}
+
+.loading {
+  color: $color-text-muted;
+  font-size: $font-size-base;
+  padding: $spacing-16;
+}
