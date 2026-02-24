@@ -1,0 +1,33 @@
+@use '../shared/variables' as *;
+
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-16;
+  padding: $spacing-16;
+  background: linear-gradient(180deg, $color-board-bg-start 0%, $color-board-bg-end 100%);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid $color-border-strong;
+  border-top-color: $color-accent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.text {
+  margin: 0;
+  color: $color-text-muted;
+  font-size: $font-size-base;
+}
